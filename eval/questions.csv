@@ -1,0 +1,51 @@
+id,soru,tip,beklenen_madde,anahtar,beklenen_cevap
+S01,Teorik derslerde en az yüzde kaç devam etmem gerekiyor?,cevapli,19,70,Teorik derslerin en az %70'ine devam zorunludur.
+S02,Laboratuvar ve uygulamalara devam şartı nedir?,cevapli,19|26,80,Uygulama çalışmalarının en az %80'ine devam zorunludur.
+S03,Devamsızlıktan kalan öğrenciler ne zaman ilan edilir?,cevapli,19,üç gün|3 gün,Yarıyıl/yıl sonu sınavlarının başlangıcından en geç üç gün önce ilan edilir.
+S04,Devamsızlıktan kalırsam finale girebilir miyim?,cevapli,19|26,alınmaz|giremez|giremezsin|giremezsiniz|katılamaz,"Hayır, devamsız öğrenciler yarıyıl sonu sınavına alınmaz ve başarısız sayılır."
+S05,Finalin geçme notuna etkisi en az ve en fazla yüzde kaç?,cevapli,20,50;70,"Yarıyıl sonu sınavının katkısı en az %50, en fazla %70'tir; oranı birim kurulu belirler."
+S06,Mutlak değerlendirmede AA almak için kaç puan gerekir?,cevapli,21,88,88-100 arası AA'dır.
+S07,Mutlak sistemde 75 alırsam harf notum ne olur?,cevapli,21,bb,"73-79 aralığı BB'dir (3,00)."
+S08,DD ile dersi geçmiş sayılır mıyım?,cevapli,21,koşullu,"DD koşullu başarıdır; mezuniyette geçerli sayılması için AGNO en az 2,00 olmalıdır."
+S09,FD notu ne anlama gelir?,cevapli,21,devamsız,"FD, devamsızlık nedeniyle başarısız demektir."
+S10,Finalden en az kaç almam lazım?,cevapli,21,40,Yarıyıl sonu sınavından 100 üzerinden en az 40 alınmalıdır; birim kurulu bu sınırı yükseltebilir.
+S11,Hocalar notları sınavdan sonra kaç gün içinde açıklamak zorunda?,cevapli,21,yedi|7,"Yarıyıllık derslerde yedi gün, yıllık derslerde on dört gün içinde ilan edilir."
+S12,AGNO nasıl hesaplanır?,cevapli,22,kredi,"Alınan tüm derslerin başarı notları kredileriyle çarpılır, toplam kredi toplamına bölünür."
+S13,Muaf olduğum dersler ortalamama katılır mı?,cevapli,22,katılmaz,"Hayır, muaf (M) olunan dersler not ortalamasına katılmaz."
+S14,Ortalamam kaçın altına düşerse sınamalı öğrenci olurum?,cevapli,23,1.80|1.8,"AGNO 1,80'in altında kalırsa sınamalı öğrenci sayılırsınız."
+S15,Sınamalı öğrenci burs başvurusu yapabilir mi?,cevapli,23,gösterilemez|yapamaz|yararlanamaz,"Hayır, sınamalı öğrenciler burslara aday gösterilemez."
+S16,"GANO'm üst üste iki dönem 1,80'in altında kalırsa ne olur?",cevapli,23,başarısız,Başarısız duruma düşersiniz; yeni zorunlu ders alamazsınız.
+S17,Üst sınıftan ders alabilmek için ortalama kaç olmalı?,cevapli,23,3.50|3.5,"En az iki yarıyıl sonunda AGNO 3,50 ve üzeri olmalıdır."
+S18,Başka bölümden ders almak için AGNO şartı nedir?,cevapli,16,3.00|3.0,"AGNO 3,00 ve üzeri olan öğrenciler başka programlardan ders alabilir."
+S19,Bir dönemde en fazla kaç kredi alabilirim?,cevapli,16,50,O dönemin toplam kredi yükünün %50 fazlasını geçemezsiniz.
+S20,Büte kimler girebilir?,cevapli,24|26,ff;dd|dc,"Bitirme sınavına giremeyen ya da FF, DD veya DC alan öğrenciler bütünlemeye girebilir."
+S21,Üç ders sınavına girmek için en fazla kaç başarısız dersim olabilir?,cevapli,24,üç|3,En fazla üç FF dersiniz olabilir.
+S22,Üç ders sınavı ne zaman yapılır?,cevapli,24,on beş iş günü|onbeş iş günü|15 iş günü,Bütünleme sınavlarının bitişinden itibaren on beş iş günü içinde yapılır.
+S23,Sınavda kopya çeken öğrenci ne alır?,cevapli,24,sıfır|0,O sınavdan sıfır almış sayılır.
+S24,Sınav kağıtları kaç yıl saklanır?,cevapli,24,iki yıl|2 yıl,"İki yıl saklanır, sonra tutanakla imha edilir."
+S25,"Ara sınava hastalık yüzünden giremedim, ne yapmalıyım?",cevapli,24,dilekçe,Süresi içinde dilekçe ile mazeret bildirilir; kabul edilirse mazeret sınavına girilir.
+S26,Bir günde en fazla kaç ara sınav yapılabilir?,cevapli,25,üç|3,Aynı yarıyılın derslerinden bir günde en çok üç ara sınav yapılabilir.
+S27,Mazeretsiz girmediğim vizenin notu ne olur?,cevapli,25,sıfır|0,Sıfır sayılır.
+S28,Vizeye girmezsem finale girebilir miyim?,cevapli,25,engel değil|girebilir,"Evet, ara sınava girmemek yarıyıl sonu sınavına engel değildir."
+S29,Sınav notuma kaç gün içinde itiraz edebilirim?,cevapli,27,üç iş günü|3 iş günü,Notun ilanından itibaren üç iş günü içinde dilekçeyle itiraz edilir.
+S30,Not itirazını kim inceler?,cevapli,27,komisyon,Dekan veya müdürün kurduğu üç kişilik komisyon inceler.
+S31,Dört yıllık bölümü en fazla kaç yılda bitirmem gerekiyor?,cevapli,28,yedi|7,Hazırlık hariç azami yedi yıl.
+S32,Hazırlık sınıfında en fazla kaç yıl kalınabilir?,cevapli,28,iki|2,Hazırlık eğitimi süresi azami iki yıldır.
+S33,Azami süreyi dolduran son sınıf öğrencilerine kaç ek sınav hakkı verilir?,cevapli,28,iki|2,Başarısız olunan bütün dersler için iki ek sınav hakkı verilir.
+S34,Kaydımı en fazla ne kadar süre dondurabilirim?,cevapli,29,yarısı,"Her defasında bir veya iki yarıyıl, toplamda normal öğrenim süresinin en çok yarısı."
+S35,Kayıt dondurduğum süre öğrenim süremden sayılır mı?,cevapli,28|29,sayılmaz|işlemez,"Hayır, kayıt dondurma süresi öğrenim süresinden sayılmaz."
+S36,Mezun olmak için AGNO en az kaç olmalı?,cevapli,31,2.00|2.0,"AGNO en az 2,00 olmalıdır."
+S37,Dört yıllık lisans için mezuniyette kaç AKTS gerekir?,cevapli,31,240,En az 240 AKTS.
+S38,Onur öğrencisi olmak için ortalama kaç olmalı?,cevapli,34,3.00|3.0;3.49,"AGNO 3,00-3,49 arası onur, 3,50-4,00 arası yüksek onur öğrencisi."
+S39,Ders muafiyeti için ne zamana kadar başvurmalıyım?,cevapli,11,on iş günü|10 iş günü,İlk kaydı takip eden on iş günü içinde.
+S40,Erasmus ile en fazla kaç dönem yurt dışına gidebilirim?,cevapli,35,iki yarıyıl|2 yarıyıl|iki dönem|2 dönem,Değişim programlarında en fazla iki yarıyıl gönderilebilirsiniz.
+S41,Yemekhane saat kaçta açılıyor?,cevapsiz,,,
+S42,Yurt başvurusu nasıl yapılır?,cevapsiz,,,
+S43,KYK bursu ne kadar?,cevapsiz,,,
+S44,Kampüse hangi otobüsler gidiyor?,cevapsiz,,,
+S45,Kütüphaneden aynı anda kaç kitap alabilirim?,cevapsiz,,,
+S46,Öğrenci kulübü nasıl kurulur?,cevapsiz,,,
+S47,Erasmus için gereken İngilizce puanı kaç?,cevapsiz,,,
+S48,Mezuniyet töreni ne zaman yapılacak?,cevapsiz,,,
+S49,Staj kaç iş günü olmalı?,cevapsiz,,,
+S50,Öğrenci otoparkı ücretli mi?,cevapsiz,,,
