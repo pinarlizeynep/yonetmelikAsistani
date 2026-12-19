@@ -42,7 +42,8 @@ def load_questions(path: Path = QUESTIONS) -> list[dict]:
 def _alt_found(alt: str, text: str) -> bool:
     alt = normalize(alt)
     if any(ch.isdigit() for ch in alt):
-        pattern = r"(?<![\w.])" + re.escape(alt) + r"(?![\w])"
+        # Sayıdan sonra rakam gelmesin; Türkçe ek gelebilir ("%70'ine" → "70ine", "1,80'in" → "1.80in")
+        pattern = r"(?<![\w.])" + re.escape(alt) + r"(?!\d|[.,]\d)"
     else:
         pattern = r"(?<![\w])" + re.escape(alt)  # kelime başı; Türkçe ekler serbest
     return re.search(pattern, text) is not None
@@ -102,6 +103,11 @@ def evaluate(asistan: Asistan, version: str, questions: list[dict], hakem_llm=No
         rows.append(row)
         print(f"  [{version}] {i}/{len(questions)} {q['id']} {'HATA ' + hata if hata else ''}", flush=True)
 
+    ozet = summarize(version, rows, hakem=hakem_llm is not None)
+    return ozet, rows
+
+
+def summarize(version: str, rows: list[dict], hakem: bool = False) -> dict:
     def mean(key, tip=None):
         vals = [r[key] for r in rows if (tip is None or r["tip"] == tip) and r.get(key) not in ("", None)]
         return round(sum(1 for v in vals if v) / len(vals), 3) if vals else None
@@ -114,13 +120,46 @@ def evaluate(asistan: Asistan, version: str, questions: list[dict], hakem_llm=No
         "getirme_basarisi": mean("getirme_dogru", "cevapli"),
         "dogru_red_orani": mean("dogru_red", "cevapsiz"),
         "json_gecerlilik": mean("json_gecerli"),
-        "ort_sure_sn": round(sum(r["sure_sn"] for r in rows) / len(rows), 2),
-        "ort_llm_cagri": round(sum(r["llm_cagri"] for r in rows) / len(rows), 2),
+        "ort_sure_sn": round(sum(float(r["sure_sn"]) for r in rows) / len(rows), 2),
+        "ort_llm_cagri": round(sum(float(r["llm_cagri"]) for r in rows) / len(rows), 2),
         "hata_sayisi": sum(1 for r in rows if r["hata"]),
     }
-    if hakem_llm is not None:
+    if hakem:
         ozet["hakem_dogrulugu"] = mean("hakem_dogru", "cevapli")
-    return ozet, rows
+    return ozet
+
+
+def _bool(v):
+    if isinstance(v, bool) or v in ("", None):
+        return v
+    return v == "True"
+
+
+def rescore(path: Path) -> None:
+    """Kayıtlı bir _ayrinti.csv dosyasını model çağırmadan güncel ölçütlerle yeniden puanlar."""
+    questions = {q["id"]: q for q in load_questions()}
+    with open(path, encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    bool_keys = ["cevap_bulundu", "json_gecerli", "anahtar_dogru", "madde_dogru", "getirme_dogru", "dogru_red", "hakem_dogru"]
+    for r in rows:
+        for k in bool_keys:
+            if k in r:
+                r[k] = _bool(r[k])
+        q = questions[r["id"]]
+        if r["tip"] == "cevapli":
+            r["anahtar_dogru"] = bool(r["cevap_bulundu"]) and keywords_ok(q["anahtar"], r["cevap"])
+    model = ""
+    ozet_path = Path(str(path).replace("_ayrinti.csv", "_ozet.csv"))
+    if ozet_path.exists():
+        with open(ozet_path, encoding="utf-8") as f:
+            model = next(csv.DictReader(f), {}).get("model", "")
+    ozetler = []
+    for v in dict.fromkeys(r["surum"] for r in rows):
+        o = summarize(v, [r for r in rows if r["surum"] == v], hakem="hakem_dogru" in rows[0])
+        o["model"] = model
+        ozetler.append(o)
+    etiket = path.name.replace("_ayrinti.csv", "") + "_yeniden"
+    write_outputs(ozetler, rows, etiket)
 
 
 def write_outputs(ozetler: list[dict], all_rows: list[dict], etiket: str) -> None:
@@ -172,7 +211,13 @@ def main() -> None:
     ap.add_argument("--hakem", action="store_true", help="LLM hakemli doğruluk da hesapla")
     ap.add_argument("--sadece-getirme", action="store_true", help="LLM olmadan yalnızca getirme başarısı")
     ap.add_argument("--fake", action="store_true", help="API anahtarı olmadan sahte modelle çalıştır")
+    ap.add_argument("--yeniden-puanla", metavar="AYRINTI_CSV",
+                    help="kayıtlı bir _ayrinti.csv dosyasını model çağırmadan yeniden puanla")
     args = ap.parse_args()
+
+    if args.yeniden_puanla:
+        rescore(Path(args.yeniden_puanla))
+        return
 
     questions = load_questions()
     if args.limit:

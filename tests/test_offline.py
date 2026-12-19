@@ -70,3 +70,23 @@ def test_kapsam_disi_red():
     assert sonuc["cevap_bulundu"] is False
     assert sonuc["cevap"] == RED_CEVABI
     assert sonuc["llm_cagri"] == 1 and sonuc["getirilen"] == []
+
+
+def test_anahtar_eslesme_turkce_ek():
+    """Sayıdan sonra gelen Türkçe ek eşleşmeyi bozmasın, başka bir sayıya da eşleşmesin."""
+    from eval.run_eval import keywords_ok
+
+    assert keywords_ok("70", "Teorik derslerin en az %70'ine devam etmek zorundasınız.")
+    assert keywords_ok("1.80|1.8", "AGNO'nuz 1,80'in altında kalırsa")
+    assert keywords_ok("50;70", "Katkısı en az %50, en fazla %70'tir.")
+    assert not keywords_ok("70", "En az %700 devam")
+    assert not keywords_ok("40", "En az 140 puan")
+    assert keywords_ok("ff;dd|dc", "FF, DD ve DC alan öğrenciler girebilir.")
+
+
+def test_v4_promptlari_yuklenir_ve_calisir():
+    for ad in ["v4_siniflandirici", "v4_cevap", "v4_dogrulayici"]:
+        system, user = load_prompt(ad)
+        assert system and "{soru}" in user
+    sonuc = Asistan(FakeLLM(), Retriever()).answer("Büte kimler girebilir?", "v4")
+    assert sonuc["surum"] == "v4" and sonuc["llm_cagri"] == 3

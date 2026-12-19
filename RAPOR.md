@@ -4,7 +4,7 @@
 **Öğrenci:** Zeynep Pınarlı
 **Tarih:** Aralık 2026
 
-> Bu bir taslaktır. `[...]` ile işaretli yerler test sonuçları alındıktan sonra doldurulacaktır.
+> Bu bir taslaktır. `[...]` ile işaretli yerler v4 testi ve ekran görüntüleri alındıktan sonra doldurulacaktır.
 
 ## 1. Problem ve motivasyon
 
@@ -115,43 +115,65 @@ v3'teki sorgu yeniden yazma adımı tam olarak bu sorunu çözmek için eklendi.
 
 ### 6.2 Sürüm karşılaştırması
 
-`python -m eval.run_eval --surumler v1 v2 v3` çıktısı (`results/..._ozet.md`):
+Tüm sürümler aynı model (`gemini-3.5-flash-lite`), aynı 50 soru ve k=4 ile çalıştırıldı. 150 çalıştırmanın hiçbiri hata vermedi.
+Ham çıktılar: `results/20261220_0120_ayrinti.csv`. Yeniden puanlanmış özet: `results/20261220_0120_yeniden_ozet.md`.
 
 | Sürüm | Cevap doğruluğu | Madde doğruluğu | Getirme | Doğru red | JSON | Ort. süre (sn) | Ort. çağrı |
 |---|---|---|---|---|---|---|---|
-| v1 | [...] | [...] | – | [...] | [...] | [...] | 1 |
-| v2 | [...] | [...] | [...] | [...] | [...] | [...] | 1 |
-| v3 | [...] | [...] | [...] | [...] | [...] | [...] | ≤3 |
+| v1 – zero-shot | 0,45 (18/40) | 0,08 (3/40) | – | 1,00 (10/10) | 1,00 | 4,97 | 1,00 |
+| v2 – RAG + rol | 0,90 (36/40) | 0,88 (35/40) | 0,93 | 1,00 (10/10) | 1,00 | 5,10 | 1,00 |
+| v3 – zincir | 0,88 (35/40) | 0,90 (36/40) | 0,97* | 1,00 (10/10) | 1,00 | 12,75 | 2,56 |
 
-![Sürüm karşılaştırması](results/[tarih]_grafik.png)
+\* v3'te sınıflandırıcının reddettiği 2 soruda getirme yapılmadığı için getirme başarısı 38 soru üzerinden hesaplandı.
 
-**Yorum:** [...]
+![Sürüm karşılaştırması](results/20261220_0120_yeniden_grafik.png)
 
-Beklentiler:
+**Ölçüm düzeltmesi.** İlk çalıştırmada cevap doğruluğu v1 0,425, v2 0,825, v3 0,80 çıktı. Hatalı cevapları tek tek incelediğimde bazı doğru cevapların yanlış sayıldığını gördüm. "%70'ine" ve "1,80'in" gibi Türkçe ek almış sayılar, metin normalleştirilirken "70ine" ve "1.80in" hâline geliyordu ve sayı eşleştirmesi kelime sınırı beklediği için bunları kaçırıyordu. Eşleştirme kuralı "sayıdan sonra başka bir rakam gelmesin" olarak düzeltildi ve kayıtlı cevaplar model yeniden çağrılmadan yeniden puanlandı (`python -m eval.run_eval --yeniden-puanla ...`). Bu düzeltme için birim testi de eklendi. Yukarıdaki tablo düzeltilmiş değerleri gösteriyor.
 
-- v1'in madde numaralarını ve İÜC'ye özel oranları büyük ölçüde yanlış vermesi.
-- v2'nin doğruluğu artırması, ama yönetmelikte olmayan sorularda bazen bağlamdaki ilgisiz maddeden cevap uydurması.
-- v3'ün sınıflandırıcı sayesinde red oranını, sorgu yeniden yazma sayesinde getirme başarısını, şema sayesinde JSON geçerliliğini artırması. Bunun bedeli soru başına daha fazla çağrı ve daha uzun süredir.
+**Yorum:**
 
-### 6.3 Örnek hatalar
+- **En büyük kazanç RAG'den geliyor.** Yönetmelik verilmeyen v1, soruların yarısından azını doğru yanıtladı ve madde numarasını neredeyse hiç doğru veremedi (3/40). Örneğin sınamalı öğrenci sınırını 1,80 yerine 2,00 olarak, başka bir madde numarasıyla verdi. İlgili maddeleri bağlam olarak veren v2'de cevap doğruluğu 0,45'ten 0,90'a, madde doğruluğu 0,08'den 0,88'e çıktı.
+- **v3 zinciri getirmeyi ve atfı iyileştirdi, cevap doğruluğunu iyileştirmedi.** Sorgu yeniden yazma, ham soruyla bulunamayan maddeleri buldurdu (getirme 0,93 → 0,97, madde doğruluğu 0,88 → 0,90). Ancak sınıflandırıcı kapsam içi iki soruyu yanlışlıkla reddetti, bu yüzden cevap doğruluğu v2'nin biraz altında kaldı (35/40 ve 36/40).
+- **Yönetmelikte olmayan sorularda üç sürüm de 10/10 doğru red verdi.** v1 bile yemekhane ya da kütüphane sorusunda yönetmelikte bilgi olmadığını söyledi. Bu modelde red davranışı v1'den itibaren güçlü, bu yüzden v3'ün sınıflandırıcısının asıl katkısı kapsam dışı sorularda model çağrısı sayısını azaltmak oldu (ortalama 2,56 çağrı).
+- **Bedel süre.** v3 soru başına yaklaşık 2,5 kat daha fazla model çağrısı yapıyor ve 2,5 kat daha yavaş (12,75 sn).
+- JSON geçerliliği bu modelde tüm sürümlerde 1,00 çıktı. Yapılandırılmış çıktının (JSON şeması) etkisi bu ölçütte görünmüyor.
 
-[v3'ün yanlış yaptığı 2-3 soruyu `results/..._ayrinti.csv` dosyasından seçip buraya yazın: soru, beklenen, modelin cevabı, hatanın nedeni.]
+### 6.3 v3'ün hataları
+
+Düzeltilmiş puanlamaya göre v3'ün yanlış ya da eksik yanıtladığı 5 soru:
+
+| Soru | Beklenen | v3'ün yaptığı | Neden |
+|---|---|---|---|
+| S15 – Sınamalı öğrenci burs başvurusu yapabilir mi? | Madde 23: aday gösterilemez | "Yönetmelikte bulamadım" | Sınıflandırıcı "burs" kelimesi yüzünden soruyu kapsam dışı saydı |
+| S23 – Sınavda kopya çeken öğrenci ne alır? | Madde 24: sıfır | "Yönetmelikte bulamadım" | Sınıflandırıcı kopyayı kapsam dışı saydı |
+| S10 – Finalden en az kaç almam lazım? | Madde 21: en az 40 | Finalin nota katkı oranını (%50-70, Madde 20) verdi | Madde 21 getirildiği hâlde konusu benzer başka maddeyle cevap verdi |
+| S20 – Büte kimler girebilir? | Madde 24: FF, DD, DC alanlar | "Başarısız ya da koşullu başarılı olanlar" dedi, harf notlarını yazmadı | Listedeki ayrıntıları atladı |
+| S02 – Laboratuvar ve uygulamalara devam şartı nedir? | Madde 19: %80 | Klinik derslerle ilgili başka bir kuralı verdi | Madde 19 getirilmedi; yönetmelikte "laboratuvar" kelimesi geçmiyor, "uygulama çalışması" geçiyor |
+
+Ayrıca S14'te cevap doğru olsa da cümlenin içine anlamsız, Türkçe olmayan bir kelime karıştı ("sayıl fabricación"). Doğrulayıcı bunu yakalamadı.
 
 ## 7. Prompt optimizasyonu (v3 → v4)
 
-[v3'ün hatalarına bakarak yapılan değişiklikler. Örnek bir kayıt biçimi:]
+v4, v3 ile aynı zinciri kullanır. Yalnızca üç prompt değiştirildi (`prompts/v4_*.md`). Her değişiklik bir gözlenen hataya dayanıyor:
 
-| # | Gözlenen hata | Neden | Prompttaki değişiklik | Etkisi |
-|---|---|---|---|---|
-| 1 | [...] | [...] | [...] | [...] |
-| 2 | [...] | [...] | [...] | [...] |
+| # | Gözlenen hata | Prompttaki değişiklik | Dosya |
+|---|---|---|---|
+| 1 | Kapsam içi sorular reddedildi (S15, S23) | Kapsam listesine sınav kuralları/kopya ve sınamalı öğrencinin hakları eklendi. "Soru kapsam içi bir konuya dokunuyorsa başka bir konuyla birlikte geçse de kapsam içi say; emin değilsen kapsam içi say" kuralı eklendi. | `v4_siniflandirici.md` |
+| 2 | Günlük ifade getirmeyi kaçırdı (S02) | Terim eşlemesine "laboratuvar/uygulama dersi → uygulama çalışması devam zorunluluğu", "vize → ara sınav", "geçmek için kaç → başarı notunun hesaplanması, en az", "kopya → kopya girişimi" eklendi. | `v4_siniflandirici.md` |
+| 3 | Konusu benzer ama soruyu karşılamayan maddeden cevap (S10) | "Önce sorunun neyi sorduğunu belirle (oran mı, en düşük not mu, süre mi); bu değeri doğrudan veren cümleye dayan" kuralı eklendi. | `v4_cevap.md` |
+| 4 | Listedeki ayrıntılar atlandı (S20) | "Kimler/nelerdir sorularında sayılan bütün grupları, harf notlarını ve şartları yaz" kuralı eklendi; "maddeler" alanına dayanılan bütün maddeler yazılsın. | `v4_cevap.md` |
+| 5 | Doğrulayıcı yanlış odaklı cevabı ve bozuk kelimeyi kaçırdı (S10, S14) | Doğrulayıcıya "cevap sorulan değeri mi veriyor", "listede eksik var mı" ve "anlamsız/yabancı kelime var mı" kontrolleri eklendi. | `v4_dogrulayici.md` |
 
 `python -m eval.run_eval --surumler v3 v4` sonucu:
 
-| Sürüm | Cevap doğruluğu | Madde doğruluğu | Doğru red | JSON |
-|---|---|---|---|---|
-| v3 | [...] | [...] | [...] | [...] |
-| v4 | [...] | [...] | [...] | [...] |
+| Sürüm | Cevap doğruluğu | Madde doğruluğu | Getirme | Doğru red | Ort. süre (sn) | Ort. çağrı |
+|---|---|---|---|---|---|---|
+| v3 | [...] | [...] | [...] | [...] | [...] | [...] |
+| v4 | [...] | [...] | [...] | [...] | [...] | [...] |
+
+**Yorum:** [...]
+
+**Aşırı uyum (overfitting) riski.** v4'teki değişiklikler aynı 50 soruda gözlenen hatalara bakılarak yapıldı ve aynı sorularla ölçüldü. Bu nedenle v4'ün bu sorulardaki artışı, yeni sorulardaki başarıyı olduğundan iyi gösterebilir. Değişiklikleri tek tek sorulara değil hata türlerine yönelik ve genel kurallar olarak yazmaya çalıştım (ör. "kopya" sorusunun cevabını prompta yazmadım). Daha güvenilir bir ölçüm için v4'ü hiç görmediği yeni sorularla da denemek gerekir.
 
 ## 8. Uygulama
 
@@ -168,7 +190,8 @@ Streamlit arayüzü:
 ## 9. Sınırlılıklar ve gelecek çalışmalar
 
 - Yönetmelik metni PDF'in Rev.00 sürümünden elle aktarıldı. Sonradan yapılan değişiklikler eklenmemiş olabilir.
-- Anahtar ifade tabanlı doğruluk ölçütü katıdır: doğru ama farklı kelimelerle verilmiş bir cevap yanlış sayılabilir. Bu yüzden isteğe bağlı LLM hakem ölçütü eklendi.
+- Anahtar ifade tabanlı doğruluk ölçütü katıdır: doğru ama farklı kelimelerle verilmiş bir cevap yanlış sayılabilir (6.2'deki ölçüm düzeltmesi buna bir örnek). Bu yüzden isteğe bağlı LLM hakem ölçütü eklendi.
+- 50 soruluk test kümesi küçük; sürümler arasındaki 1-2 soruluk farklar anlamlı olmayabilir.
 - Yalnızca tek bir yönetmelik kapsanıyor. Fakülte yönergeleri, burs ve yurt kuralları eklenebilir.
 - BM25 eş anlamlıları yakalayamıyor. Gömme (embedding) tabanlı ya da karma getirme denenebilir.
 - Asistan resmî görüş vermez. Önemli kararlarda Öğrenci İşleri'ne danışılmalıdır.

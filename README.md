@@ -131,6 +131,9 @@ python -m eval.run_eval --surumler v1 v2 v3
 
 # LLM hakemli doğruluk da hesapla
 python -m eval.run_eval --surumler v1 v2 v3 --hakem
+
+# Kayıtlı sonuçları model çağırmadan güncel ölçütlerle yeniden puanla
+python -m eval.run_eval --yeniden-puanla results/20261220_0120_ayrinti.csv
 ```
 
 Bir tam karşılaştırma yaklaşık 250 model çağrısı yapar: v1 ve v2 soru başına 1, v3 soru başına 3 çağrı. Günlük sınır yetmezse sürümleri ayrı günlerde çalıştırın.
@@ -155,18 +158,26 @@ Bir tam karşılaştırma yaklaşık 250 model çağrısı yapar: v1 ve v2 soru 
 
 ## Prompt optimizasyonu (v4)
 
-1. `results/<tarih>_ayrinti.csv` dosyasında v3'ün yanlış yaptığı soruları bulun.
-2. Hatanın nedenini yazın: yanlış madde mi getirildi, model maddeyi mi yanlış okudu, gereksiz yere mi reddetti?
-3. Değiştirmek istediğiniz promptu `v4_` önekiyle kopyalayın, örneğin `prompts/v4_siniflandirici.md`. Kopyalanmayan adımlar otomatik olarak v3 promptunu kullanır.
-4. Değişikliği yapın ve karşılaştırın:
+`prompts/v4_*.md` dosyaları v3'ün test hatalarına göre hazırlandı. Neyin neden değiştiği her dosyanın başındaki açıklamada ve RAPOR.md'nin 7. bölümünde yazıyor. Karşılaştırmak için:
 
 ```bash
 python -m eval.run_eval --surumler v3 v4
 ```
 
+Yeni bir optimizasyon turu için aynı yöntem kullanılabilir:
+
+1. `results/<tarih>_ayrinti.csv` dosyasında v3'ün yanlış yaptığı soruları bulun.
+2. Hatanın nedenini yazın: yanlış madde mi getirildi, model maddeyi mi yanlış okudu, gereksiz yere mi reddetti?
+3. Değiştirmek istediğiniz promptu yeni bir sürüm önekiyle kopyalayın, örneğin `prompts/v5_siniflandirici.md`. Kopyalanmayan adımlar otomatik olarak v3 promptunu kullanır (v4'ünkini değil), bu yüzden v4'ten başlıyorsanız üç dosyayı da kopyalayın.
+4. Değişikliği yapın ve karşılaştırın:
+
+```bash
+python -m eval.run_eval --surumler v4 v5
+```
+
 5. Önceki ve sonraki sonuçları RAPOR.md'deki optimizasyon bölümüne yazın.
 
-v4 dosyaları oluşturulunca arayüzün sürüm listesinde de görünür.
+Yeni sürüm dosyaları oluşturulunca arayüzün sürüm listesinde de görünür.
 
 ## Yönetmeliği resmî PDF'ten yeniden almak
 
