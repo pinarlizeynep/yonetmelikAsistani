@@ -1,0 +1,4 @@
+surum,soru_sayisi,cevap_dogrulugu,madde_dogrulugu,getirme_basarisi,dogru_red_orani,json_gecerlilik,ort_sure_sn,ort_llm_cagri,hata_sayisi,model
+v1,50,0.425,0.075,,1.0,1.0,4.97,1.0,0,gemini-3.5-flash-lite
+v2,50,0.825,0.875,0.925,1.0,1.0,5.1,1.0,0,gemini-3.5-flash-lite
+v3,50,0.8,0.9,0.974,1.0,1.0,12.75,2.56,0,gemini-3.5-flash-lite
