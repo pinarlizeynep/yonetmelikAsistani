@@ -24,6 +24,14 @@ SURUM_ACIKLAMA = {
 
 st.set_page_config(page_title="İÜC Yönetmelik Asistanı", page_icon="📘", layout="wide")
 
+# Streamlit Cloud'da ayarlar "Secrets" bölümünden gelir; ortam değişkeni yoksa oradan al.
+try:
+    for _k in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_MODEL", "LLM_MIN_INTERVAL", "LLM_PROVIDER"):
+        if _k in st.secrets and not os.environ.get(_k):
+            os.environ[_k] = str(st.secrets[_k])
+except Exception:  # secrets.toml yoksa sorun değil
+    pass
+
 
 @st.cache_resource
 def retriever() -> Retriever:

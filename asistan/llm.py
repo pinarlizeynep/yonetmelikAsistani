@@ -22,7 +22,7 @@ class GeminiLLM:
         if not key:
             raise RuntimeError("GEMINI_API_KEY tanımlı değil. .env.example dosyasına bakın.")
         self.client = genai.Client(api_key=key)
-        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
         # Ücretsiz katmandaki dakika başı istek sınırına takılmamak için çağrılar arası bekleme
         self.min_interval = float(min_interval if min_interval is not None else os.environ.get("LLM_MIN_INTERVAL", "4"))
         self._last = 0.0

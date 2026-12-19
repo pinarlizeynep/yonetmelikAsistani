@@ -81,7 +81,7 @@ pip install -r requirements.txt
 
 `.env` dosyası `.gitignore` içinde olduğu için GitHub'a yüklenmez.
 
-Varsayılan model `gemini-2.5-flash`. Başka bir model için `.env` içinde `GEMINI_MODEL` değerini değiştirin.
+Varsayılan model `gemini-3.5-flash-lite`. Başka bir model için `.env` içinde `GEMINI_MODEL` değerini değiştirin.
 
 Ücretsiz katmanın dakika ve gün başına istek sınırları vardır. Güncel sınırları AI Studio'da kontrol edin. Sınıra takılırsanız `LLM_MIN_INTERVAL` değerini büyütün ya da testleri `--limit` ile parça parça çalıştırın.
 
@@ -100,6 +100,19 @@ LLM_PROVIDER=fake streamlit run app.py
 ```
 
 Sahte model gerçek cevap üretmez, yalnızca akışın çalıştığını gösterir.
+
+## Web sitesi olarak yayımlama (Streamlit Community Cloud)
+
+1. Projeyi GitHub'a yükleyin (`.env` yüklenmez).
+2. [share.streamlit.io](https://share.streamlit.io) adresinde GitHub hesabıyla giriş yapıp **Create app** deyin; depoyu ve `app.py` dosyasını seçin.
+3. **Advanced settings → Secrets** alanına şunu yazın:
+
+```toml
+GEMINI_API_KEY = "anahtarınız"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+```
+
+4. **Deploy** deyin. Verilen bağlantıyı açan herkes asistanı anahtar girmeden kullanabilir.
 
 ## Testler
 

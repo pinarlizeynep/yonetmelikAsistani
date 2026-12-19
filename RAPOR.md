@@ -28,7 +28,7 @@ Genel amaçlı sohbet modelleri bu soruları yanıtlayabiliyor gibi görünse de
 
 | Bileşen | Seçim | Gerekçe |
 |---|---|---|
-| Dil modeli | Google Gemini (`gemini-2.5-flash`) | Ücretsiz katman, Türkçe başarısı, JSON şeması desteği |
+| Dil modeli | Google Gemini (`gemini-3.5-flash-lite`) | Ücretsiz katman, Türkçe başarısı, JSON şeması desteği |
 | Getirme | BM25 (`rank_bm25`) | Yönetmelik küçük (44 parça); anahtar kelime tabanlı arama yeterli, açıklanabilir ve ücretsiz |
 | Arayüz | Streamlit | Hızlı geliştirme, sohbet bileşenleri |
 | Dil | Python | |
