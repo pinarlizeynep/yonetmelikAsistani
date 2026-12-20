@@ -4,7 +4,7 @@
 **Öğrenci:** Zeynep Pınarlı
 **Tarih:** Aralık 2026
 
-> Bu bir taslaktır. `[...]` ile işaretli yerler v4 testi ve ekran görüntüleri alındıktan sonra doldurulacaktır.
+> Bu bir taslaktır. 8. bölümdeki ekran görüntüleri eklenecektir.
 
 ## 1. Problem ve motivasyon
 
@@ -164,14 +164,24 @@ v4, v3 ile aynı zinciri kullanır. Yalnızca üç prompt değiştirildi (`promp
 | 4 | Listedeki ayrıntılar atlandı (S20) | "Kimler/nelerdir sorularında sayılan bütün grupları, harf notlarını ve şartları yaz" kuralı eklendi; "maddeler" alanına dayanılan bütün maddeler yazılsın. | `v4_cevap.md` |
 | 5 | Doğrulayıcı yanlış odaklı cevabı ve bozuk kelimeyi kaçırdı (S10, S14) | Doğrulayıcıya "cevap sorulan değeri mi veriyor", "listede eksik var mı" ve "anlamsız/yabancı kelime var mı" kontrolleri eklendi. | `v4_dogrulayici.md` |
 
-`python -m eval.run_eval --surumler v3 v4` sonucu:
+`python -m eval.run_eval --surumler v3 v4` sonucu (aynı model, aynı 50 soru, hatasız; `results/20261220_1136_*`):
 
-| Sürüm | Cevap doğruluğu | Madde doğruluğu | Getirme | Doğru red | Ort. süre (sn) | Ort. çağrı |
-|---|---|---|---|---|---|---|
-| v3 | [...] | [...] | [...] | [...] | [...] | [...] |
-| v4 | [...] | [...] | [...] | [...] | [...] | [...] |
+| Sürüm | Cevap doğruluğu | Madde doğruluğu | Getirme | Doğru red | JSON | Ort. süre (sn) | Ort. çağrı |
+|---|---|---|---|---|---|---|---|
+| v3 | 0,925 (37/40) | 0,925 (37/40) | 0,97 | 1,00 (10/10) | 1,00 | 13,13 | 2,54 |
+| v4 | 0,975 (39/40) | 0,950 (38/40) | 0,98 | 1,00 (10/10) | 1,00 | 14,88 | 2,66 |
 
-**Yorum:** [...]
+![v3 ve v4 karşılaştırması](results/20261220_1136_grafik.png)
+
+**Yorum:**
+
+- **v4, hedeflediği hatalardan üçünü düzeltti.** Laboratuvara devam (S02), sınamalı öğrencinin bursu (S15) ve kopyanın cezası (S23) sorularında v3 bu çalıştırmada da "yönetmelikte bulamadım" dedi. v4 üçünü de doğru madde ve doğru cevapla yanıtladı. S02'de terim eşlemesi sayesinde Madde 19 getirildi, S15 ve S23'te sınıflandırıcı soruları artık kapsam içi saydı.
+- **S10'da cevap düzeldi ama atıf yanlış kaldı.** v4 "en az 40" cevabını doğru verdi, ancak dayanak olarak Madde 21 yerine Madde 20'yi gösterdi. Cevap kuralı işe yaradı, madde numarası seçimi işe yaramadı.
+- **S28'de geriye gidiş oldu.** v3 "vizeye girmemek finale girmeye engel değil" diye doğru cevap verdi. v4'te "vize → ara sınav yarıyıl içi sınav" eşlemesi arama sorgusunu değiştirdi, Madde 25 getirilen 4 madde arasına girmedi ve model mazeret sınavı ile devam şartını anlattı. Bir hatayı düzeltmek için eklenen eşleme, başka bir soruyu bozdu.
+- **Bedel küçük.** v4 soru başına yaklaşık 1,7 saniye daha yavaş. "Emin değilsen kapsam içi say" kuralı nedeniyle bir kapsam dışı soru daha cevap adımına geçti (ortalama çağrı 2,54 → 2,66), ama yine doğru şekilde reddedildi.
+- **Aynı sürüm iki çalıştırmada farklı sonuç verdi.** v3, ilk çalıştırmada 35/40, bu çalıştırmada 37/40 doğru cevap verdi. Örneğin S10'u ilk seferde yanlış, ikincisinde doğru yanıtladı. Model sıcaklık 0'da çalışsa da çıktılar tam olarak tekrarlanmıyor. Bu yüzden v3 ile v4'ü aynı çalıştırmada karşılaştırdım; 1-2 soruluk farkları tek başına kesin kanıt saymamak gerekir.
+
+**Sonraki adım (v5 için):** S28'deki geriye gidişi gidermek için "vize" eşlemesine "ara sınav" yanında "sınavlara katılma" ifadesi eklenebilir ya da getirilen madde sayısı (k) 4'ten 5'e çıkarılabilir. S10'daki atıf hatası için cevap promptuna "alıntıyı hangi maddeden aldıysan o maddenin numarasını yaz" kuralı eklenebilir.
 
 **Aşırı uyum (overfitting) riski.** v4'teki değişiklikler aynı 50 soruda gözlenen hatalara bakılarak yapıldı ve aynı sorularla ölçüldü. Bu nedenle v4'ün bu sorulardaki artışı, yeni sorulardaki başarıyı olduğundan iyi gösterebilir. Değişiklikleri tek tek sorulara değil hata türlerine yönelik ve genel kurallar olarak yazmaya çalıştım (ör. "kopya" sorusunun cevabını prompta yazmadım). Daha güvenilir bir ölçüm için v4'ü hiç görmediği yeni sorularla da denemek gerekir.
 
