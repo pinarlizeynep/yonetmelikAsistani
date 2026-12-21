@@ -4,6 +4,8 @@
 
 Prompt Engineering dersi dönem projesidir.
 
+**Canlı uygulama:** https://yonetmelikasistani-g53noevgdypmxktvoa5g2h.streamlit.app/
+
 ## Problem
 
 Öğrenciler devamsızlık sınırı, bütünleme hakkı, kayıt dondurma, azami süre ve mezuniyet ortalaması gibi konularda yönetmeliği okumak yerine arkadaşlarına ya da sosyal medyaya soruyor ve çoğu zaman yanlış bilgi alıyor.

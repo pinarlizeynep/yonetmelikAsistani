@@ -4,8 +4,6 @@
 **Öğrenci:** Zeynep Pınarlı
 **Tarih:** Aralık 2026
 
-> Bu bir taslaktır. 8. bölümdeki ekran görüntüleri eklenecektir.
-
 ## 1. Problem ve motivasyon
 
 Üniversite öğrencileri devamsızlık sınırı, bütünleme hakkı, not ortalaması, kayıt dondurma ve azami süre gibi kuralları çoğu zaman yönetmeliği okumadan, arkadaşlarından ya da sosyal medyadan öğreniyor. Bu da yanlış bilgiye ve kaçırılan haklara yol açıyor. Yönetmelik uzun ve hukuki bir dille yazıldığı için aranan kuralı bulmak zor.
@@ -195,7 +193,17 @@ Streamlit arayüzü:
 - Kenar çubuğunda sürüm seçimi (v1, v2, v3 ve varsa v4) ve getirilecek madde sayısı.
 - "Test sonuçları" sekmesinde son değerlendirmenin tablosu ve grafiği.
 
-[Ekran görüntüleri]
+Uygulama Streamlit Community Cloud'da yayında: https://yonetmelikasistani-g53noevgdypmxktvoa5g2h.streamlit.app/
+
+Ekran görüntüleri (telefondan, `gemini-3.5-flash-lite` ile):
+
+| Ana sayfa | Örnek cevap (v3) | Sürüm seçimi |
+|---|---|---|
+| ![Ana sayfa](docs/ekran/01_ana_sayfa.png) | ![Örnek cevap](docs/ekran/02_cevap.png) | ![Sürüm seçimi](docs/ekran/03_surum_secimi.png) |
+
+- **Ana sayfa:** Sekmeler (Soru sor, Test sonuçları, Hakkında), örnek soru düğmeleri ve soru kutusu.
+- **Örnek cevap:** "Bütünlemeye kimler girebilir?" sorusuna v3 zincirinin cevabı. Cevabın altında dayanak maddeler (24 ve 26), maddeden alıntı, güven düzeyi, model çağrısı sayısı ve süre görünüyor. Alıntıda FF, DD ve DC harf notları geçiyor, ancak v3'ün cevap cümlesi bunları yazmıyor. Bu, 6.3'te anlatılan "listedeki ayrıntıları atlama" hatasının bir örneği.
+- **Sürüm seçimi:** Kenar çubuğunda v1'den v4'e kadar prompt sürümleri seçilebiliyor; böylece aynı soru farklı sürümlerle denenip karşılaştırılabiliyor.
 
 ## 9. Sınırlılıklar ve gelecek çalışmalar
 
